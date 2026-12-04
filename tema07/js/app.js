@@ -111,3 +111,73 @@ function buscarAntigua() {
   }
   console.log("Película anterior a 1990:", antigua);
 }
+
+const numeros = [3, -1, 4, -1, 5, 9];
+document.querySelector("#numeros3").textContent = "const numeros = [" + numeros.join(", ") + "];";
+
+function transformar(lista, operacion) {
+  const resultado = [];
+  for (const numero of lista) {
+    resultado.push(operacion(numero));
+  }
+  return resultado;
+}
+
+function mostrar3(nombre, resultado, conMap) {
+  const salida = document.querySelector("#salida3");
+  salida.textContent = "";
+  const lineas = [
+    nombre + " → [" + resultado.join(", ") + "]",
+    "con map → [" + conMap.join(", ") + "]",
+    "numeros → [" + numeros.join(", ") + "] (no cambia)"
+  ];
+
+  lineas.forEach((linea) => {
+    const p = document.createElement("p");
+    p.classList.add("mb-1");
+    p.textContent = linea;
+    salida.append(p);
+  });
+}
+
+function verDobles() {
+  const resultado = transformar(numeros, (n) => n * 2);
+  mostrar3("dobles", resultado, numeros.map((n) => n * 2));
+  console.log("Dobles:", resultado);
+}
+
+function verCuadrados() {
+  const resultado = transformar(numeros, (n) => n ** 2);
+  mostrar3("cuadrados", resultado, numeros.map((n) => n ** 2));
+  console.log("Cuadrados:", resultado);
+}
+
+function verAbsolutos() {
+  const resultado = transformar(numeros, Math.abs);
+  mostrar3("valores absolutos", resultado, numeros.map((n) => Math.abs(n)));
+  console.log("Valores absolutos:", resultado);
+}
+
+function crearContador(paso = 1) {
+  let cuenta = 0;
+
+  return () => {
+    cuenta += paso;
+    return cuenta;
+  };
+}
+
+const contarDeUno = crearContador();
+const contarDeCinco = crearContador(5);
+
+function sumarUno() {
+  const valor = contarDeUno();
+  document.querySelector("#cuenta1").textContent = valor;
+  console.log("Contador de uno en uno:", valor);
+}
+
+function sumarCinco() {
+  const valor = contarDeCinco();
+  document.querySelector("#cuenta5").textContent = valor;
+  console.log("Contador de cinco en cinco:", valor);
+}
