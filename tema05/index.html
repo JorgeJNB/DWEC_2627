@@ -15,7 +15,7 @@
 
   <nav class="navbar bg-primary" data-bs-theme="dark">
     <div class="container">
-      <span class="navbar-brand"><i class="bi bi-person-circle"></i> Jorge Núñez Barrales</span>
+      <span class="navbar-brand"><i class="bi bi-person-circle" aria-hidden="true"></i> Jorge Núñez Barrales</span>
       <span class="navbar-text">Tarea 5 · DWEC</span>
     </div>
   </nav>
@@ -35,7 +35,7 @@
 
       <div class="col-12 col-lg-5">
         <section class="card shadow-sm border-primary sticky-lg-top">
-          <div class="card-header"><i class="bi bi-file-text"></i> El contenido <code>#contenido</code></div>
+          <div class="card-header"><i class="bi bi-file-text" aria-hidden="true"></i> El contenido <code>#contenido</code></div>
           <div class="card-body">
             <div id="contenido">
               <p id="primero">Primer párrafo de ejemplo.</p>
@@ -56,7 +56,7 @@
           <div class="card-body">
             <p class="small text-body-secondary">Cambia el texto del primer párrafo, resalta el segundo y pone el tercero en rojo.</p>
             <button type="button" class="btn btn-primary" onclick="aplicarCambios()">
-              <i class="bi bi-magic"></i> Aplicar cambios
+              <i class="bi bi-magic" aria-hidden="true"></i> Aplicar cambios
             </button>
           </div>
         </section>
@@ -69,10 +69,10 @@
           <div class="card-body">
             <div class="d-flex flex-wrap gap-2">
               <button type="button" class="btn btn-success" onclick="anadirParrafo()">
-                <i class="bi bi-plus-lg"></i> Añadir párrafo
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> Añadir párrafo
               </button>
               <button type="button" class="btn btn-danger" onclick="eliminarUltimo()">
-                <i class="bi bi-trash"></i> Eliminar último párrafo
+                <i class="bi bi-trash" aria-hidden="true"></i> Eliminar último párrafo
               </button>
             </div>
             <p id="aviso2" class="text-danger small mt-2 mb-0 d-none">No quedan párrafos que eliminar.</p>
@@ -86,8 +86,8 @@
           </div>
           <div class="card-body">
             <p class="small text-body-secondary">Después, pasa el ratón por los párrafos. Si añades párrafos nuevos, vuelve a pulsar: los nuevos aún no tienen el evento.</p>
-            <button type="button" class="btn btn-info" onclick="activarResaltado()" disabled>
-              <i class="bi bi-cursor"></i> Activar resaltado
+            <button type="button" class="btn btn-info" onclick="activarResaltado()">
+              <i class="bi bi-cursor" aria-hidden="true"></i> Activar resaltado
             </button>
           </div>
         </section>
@@ -101,11 +101,11 @@
             <label for="nuevoTexto" class="form-label">Nuevo texto para el primer párrafo</label>
             <input type="text" id="nuevoTexto" class="form-control mb-2" placeholder="Escribe aquí…">
             <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="btn btn-primary" onclick="cambiarTexto()" disabled>
-                <i class="bi bi-fonts"></i> Cambiar texto
+              <button type="button" class="btn btn-primary" onclick="cambiarTexto()">
+                <i class="bi bi-fonts" aria-hidden="true"></i> Cambiar texto
               </button>
-              <button type="button" class="btn btn-outline-danger" onclick="cambiarConHtml()" disabled>
-                <i class="bi bi-exclamation-triangle"></i> Probar con innerHTML
+              <button type="button" class="btn btn-outline-danger" onclick="cambiarConHtml()">
+                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Probar con innerHTML
               </button>
             </div>
             <p class="form-text mb-0">Para probar innerHTML, escribe &lt;b&gt;hola&lt;/b&gt;.</p>
@@ -130,10 +130,10 @@
             <label for="tareaInput" class="form-label">Nueva tarea</label>
             <div class="input-group mb-2">
               <input type="text" id="tareaInput" class="form-control" placeholder="Por ejemplo, repasar los selectores">
-              <button type="button" class="btn btn-success" onclick="anadirTarea()" disabled><i class="bi bi-plus-lg"></i> Añadir</button>
+              <button type="button" class="btn btn-success" onclick="anadirTarea()" disabled><i class="bi bi-plus-lg" aria-hidden="true"></i> Añadir</button>
             </div>
             <button type="button" class="btn btn-warning btn-sm mb-3" onclick="borrarCompletadas()" disabled>
-              <i class="bi bi-check2-all"></i> Borrar completadas
+              <i class="bi bi-check2-all" aria-hidden="true"></i> Borrar completadas
             </button>
             <p id="error5" class="text-danger small d-none"></p>
             <ul id="listaTareas" class="list-group"></ul>
@@ -149,7 +149,7 @@
           </div>
           <div class="card-body">
             <button type="button" class="btn btn-primary mb-3" onclick="verDatosVentana()" disabled>
-              <i class="bi bi-window"></i> Ver datos
+              <i class="bi bi-window" aria-hidden="true"></i> Ver datos
             </button>
             <table class="table table-sm align-middle mb-0">
               <tbody>
