@@ -104,3 +104,84 @@ function cambiarPrimerParrafo(conHtml) {
   error.classList.remove("d-none");
   console.log(error.textContent);
 }
+
+function anadirTarea() {
+  const entrada = document.querySelector("#tareaInput");
+  const texto = entrada.value.trim();
+  const error = document.querySelector("#error5");
+
+  if (texto === "") {
+    error.textContent = "Escribe una tarea.";
+    error.classList.remove("d-none");
+    console.log(error.textContent);
+    return;
+  }
+
+  const tarea = document.createElement("li");
+  const casilla = document.createElement("input");
+  const etiqueta = document.createElement("span");
+
+  tarea.classList.add("list-group-item");
+  casilla.type = "checkbox";
+  casilla.classList.add("form-check-input", "me-2");
+  casilla.setAttribute("aria-label", texto);
+  etiqueta.textContent = texto;
+
+  tarea.append(casilla, etiqueta);
+  document.querySelector("#listaTareas").append(tarea);
+  entrada.value = "";
+  error.classList.add("d-none");
+  actualizarTotal();
+  console.log("Tarea añadida");
+}
+
+function borrarCompletadas() {
+  const marcadas = document.querySelectorAll("#listaTareas input:checked");
+  const error = document.querySelector("#error5");
+
+  if (marcadas.length === 0) {
+    error.textContent = "No hay tareas marcadas.";
+    error.classList.remove("d-none");
+    console.log(error.textContent);
+    return;
+  }
+
+  for (const casilla of marcadas) {
+    casilla.parentElement.remove();
+  }
+  error.classList.add("d-none");
+  actualizarTotal();
+  console.log("Tareas borradas:", marcadas.length);
+}
+
+function actualizarTotal() {
+  const total = document.querySelectorAll("#listaTareas li").length;
+  document.querySelector("#totalTareas").textContent = total;
+}
+
+function verDatosVentana() {
+  const ancho = window.innerWidth;
+  const alto = window.innerHeight;
+  let punto;
+
+  if (ancho < 576) {
+    punto = "xs (menos de 576 px)";
+  } else if (ancho < 768) {
+    punto = "sm (de 576 a 767 px)";
+  } else if (ancho < 992) {
+    punto = "md (de 768 a 991 px)";
+  } else if (ancho < 1200) {
+    punto = "lg (de 992 a 1199 px)";
+  } else if (ancho < 1400) {
+    punto = "xl (de 1200 a 1399 px)";
+  } else {
+    punto = "xxl (desde 1400 px)";
+  }
+
+  document.querySelector("#datoVentana").textContent = ancho + " × " + alto + " px";
+  document.querySelector("#datoPunto").textContent = punto;
+  document.querySelector("#datoPantalla").textContent = screen.width + " × " + screen.height + " px";
+  document.querySelector("#datoUrl").textContent = location.href;
+  document.querySelector("#datoIdioma").textContent = navigator.language;
+  console.log("Datos de la ventana:", ancho, alto, punto);
+}
