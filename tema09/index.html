@@ -158,31 +158,31 @@
                   <div class="row g-2">
                     <div class="col-12 col-sm-6">
                       <label for="dni" class="form-label small mb-1">DNI</label>
-                      <input disabled type="text" id="dni" class="form-control" autocomplete="off" placeholder="12345678Z">
+                      <input type="text" id="dni" class="form-control" autocomplete="off" placeholder="12345678Z">
                       <div class="valid-feedback">Correcto.</div>
                       <div class="invalid-feedback">Ocho cifras y una letra.</div>
                     </div>
                     <div class="col-12 col-sm-6">
                       <label for="cp" class="form-label small mb-1">Código postal</label>
-                      <input disabled type="text" id="cp" class="form-control" autocomplete="off" placeholder="18220">
+                      <input type="text" id="cp" class="form-control" autocomplete="off" placeholder="18220">
                       <div class="valid-feedback">Correcto.</div>
                       <div class="invalid-feedback">Cinco cifras, de 01000 a 52999.</div>
                     </div>
                     <div class="col-12 col-sm-6">
                       <label for="telefono" class="form-label small mb-1">Teléfono</label>
-                      <input disabled type="text" id="telefono" class="form-control" autocomplete="off" placeholder="612345678">
+                      <input type="text" id="telefono" class="form-control" autocomplete="off" placeholder="612345678">
                       <div class="valid-feedback">Correcto.</div>
                       <div class="invalid-feedback">Nueve cifras, empezando por 6, 7, 8 o 9.</div>
                     </div>
                     <div class="col-12 col-sm-6">
                       <label for="matricula" class="form-label small mb-1">Matrícula</label>
-                      <input disabled type="text" id="matricula" class="form-control" autocomplete="off" placeholder="1234 BCD">
+                      <input type="text" id="matricula" class="form-control" autocomplete="off" placeholder="1234 BCD">
                       <div class="valid-feedback">Correcto.</div>
                       <div class="invalid-feedback">Cuatro cifras y tres consonantes (sin vocales, Ñ ni Q).</div>
                     </div>
                     <div class="col-12">
                       <label for="correo" class="form-label small mb-1">Correo electrónico</label>
-                      <input disabled type="text" id="correo" class="form-control" autocomplete="off" placeholder="nombre@dominio.es">
+                      <input type="text" id="correo" class="form-control" autocomplete="off" placeholder="nombre@dominio.es">
                       <div class="valid-feedback">Correcto.</div>
                       <div class="invalid-feedback">Algo como nombre@dominio.es.</div>
                     </div>
@@ -192,8 +192,8 @@
               </div>
               <div class="col-12 col-lg-5">
                 <label for="texto5" class="form-label small mb-1">Texto con teléfonos</label>
-                <textarea disabled id="texto5" class="form-control mb-2" rows="4">Llama a Lucía al 612345678 o a la oficina al 958123456. El pedido 2026 llega el lunes; si no, escribe al 711222333.</textarea>
-                <button disabled type="button" id="ocultar" class="btn btn-primary btn-sm"><i class="bi bi-eye-slash" aria-hidden="true"></i> Ocultar teléfonos</button>
+                <textarea id="texto5" class="form-control mb-2" rows="4">Llama a Lucía al 612345678 o a la oficina al 958123456. El pedido 2026 llega el lunes; si no, escribe al 711222333.</textarea>
+                <button type="button" id="ocultar" class="btn btn-primary btn-sm"><i class="bi bi-eye-slash" aria-hidden="true"></i> Ocultar teléfonos</button>
                 <p id="resultado5" class="border rounded bg-body-tertiary small p-2 mt-2 mb-1">Aquí aparecerá el texto sin teléfonos.</p>
                 <p id="aviso5" class="small text-body-secondary mb-0"></p>
               </div>
@@ -214,21 +214,21 @@
               <div class="row g-3 align-items-end">
                 <div class="col-12 col-md-5">
                   <label for="nombre6" class="form-label small mb-1">Tu nombre</label>
-                  <input disabled type="text" id="nombre6" class="form-control" maxlength="40" autocomplete="off" placeholder="Por ejemplo, Lucía Martín">
+                  <input type="text" id="nombre6" class="form-control" maxlength="40" autocomplete="off" placeholder="Por ejemplo, Lucía Martín">
                   <div class="invalid-feedback">Escribe tu nombre para guardarlo.</div>
                 </div>
                 <div class="col-12 col-md-3">
                   <span class="form-label small d-block mb-1">Tema</span>
                   <div class="btn-group w-100" role="group" aria-label="Tema">
-                    <input disabled type="radio" class="btn-check" name="tema" id="temaClaro" value="claro" checked>
+                    <input type="radio" class="btn-check" name="tema" id="temaClaro" value="claro" checked>
                     <label class="btn btn-outline-primary" for="temaClaro"><i class="bi bi-sun" aria-hidden="true"></i> Claro</label>
-                    <input disabled type="radio" class="btn-check" name="tema" id="temaOscuro" value="oscuro">
+                    <input type="radio" class="btn-check" name="tema" id="temaOscuro" value="oscuro">
                     <label class="btn btn-outline-primary" for="temaOscuro"><i class="bi bi-moon-stars" aria-hidden="true"></i> Oscuro</label>
                   </div>
                 </div>
                 <div class="col-12 col-md-4 d-flex gap-2">
-                  <button disabled type="submit" class="btn btn-success flex-grow-1"><i class="bi bi-floppy" aria-hidden="true"></i> Guardar</button>
-                  <button disabled type="button" id="borrarPrefs" class="btn btn-outline-danger flex-grow-1"><i class="bi bi-trash" aria-hidden="true"></i> Borrar cookies</button>
+                  <button type="submit" class="btn btn-success flex-grow-1"><i class="bi bi-floppy" aria-hidden="true"></i> Guardar</button>
+                  <button type="button" id="borrarPrefs" class="btn btn-outline-danger flex-grow-1"><i class="bi bi-trash" aria-hidden="true"></i> Borrar cookies</button>
                 </div>
               </div>
             </form>

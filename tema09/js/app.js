@@ -191,3 +191,115 @@ ideas.addEventListener("click", (e) => {
 });
 
 actualizarTotal();
+
+const REGLAS = {
+  dni: /^[0-9]{8}[A-Z]$/i,
+  cp: /^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$/,
+  telefono: /^[6789][0-9]{8}$/,
+  matricula: /^[0-9]{4} ?[BCDFGHJKLMNPRSTVWXYZ]{3}$/i,
+  correo: /^[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}$/i
+};
+
+document.querySelector("#comprobador").addEventListener("input", (e) => {
+  const campo = e.target;
+  const regla = REGLAS[campo.id];
+  if (!regla) {
+    return;
+  }
+
+  const valor = campo.value.trim();
+  const valido = valor !== "" && regla.test(valor);
+  document.querySelector("#patron").textContent = String(regla);
+  campo.classList.toggle("is-valid", valido);
+  campo.classList.toggle("is-invalid", valor !== "" && !valido);
+  console.log("Comprobación de " + campo.id + ":", valido);
+});
+
+document.querySelector("#ocultar").addEventListener("click", () => {
+  const texto = document.querySelector("#texto5").value;
+  const expresion = /[6789][0-9]{8}/g;
+  const encontrados = texto.match(expresion);
+  const total = encontrados === null ? 0 : encontrados.length;
+
+  document.querySelector("#resultado5").textContent = texto.replace(expresion, "*********");
+  document.querySelector("#aviso5").textContent = "Teléfonos ocultados: " + total + ".";
+  console.log("Teléfonos ocultados:", total);
+});
+
+const TREINTA_DIAS = 60 * 60 * 24 * 30;
+const formPrefs = document.querySelector("#formPrefs");
+const nombre6 = document.querySelector("#nombre6");
+
+function guardarCookie(nombre, valor) {
+  document.cookie = nombre + "=" + encodeURIComponent(valor) +
+    "; max-age=" + TREINTA_DIAS + "; path=/; SameSite=Lax";
+}
+
+function leerCookie(nombre) {
+  const inicio = nombre + "=";
+  const cookie = document.cookie.split("; ").find((parte) => parte.startsWith(inicio));
+  if (cookie === undefined) {
+    return null;
+  }
+
+  const valor = cookie.slice(inicio.length);
+  try {
+    return decodeURIComponent(valor);
+  } catch {
+    return valor;
+  }
+}
+
+function borrarCookie(nombre) {
+  document.cookie = nombre + "=; max-age=0; path=/; SameSite=Lax";
+}
+
+function aplicarTema(tema) {
+  document.documentElement.setAttribute("data-bs-theme", tema === "oscuro" ? "dark" : "light");
+}
+
+function mostrarPreferencias() {
+  const nombre = leerCookie("nombre");
+  const tema = leerCookie("tema") === "oscuro" ? "oscuro" : "claro";
+  aplicarTema(tema);
+  document.querySelector("#temaClaro").checked = tema === "claro";
+  document.querySelector("#temaOscuro").checked = tema === "oscuro";
+  nombre6.value = nombre || "";
+  document.querySelector("#saludo").textContent = nombre
+    ? "Hola, " + nombre + ". Tu tema es el " + tema + "."
+    : "No hay preferencias guardadas.";
+  document.querySelector("#verCookies").textContent = document.cookie || "(vacío)";
+  console.log("Preferencias cargadas. Tema:", tema);
+}
+
+formPrefs.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nombre = nombre6.value.trim();
+  if (nombre === "") {
+    nombre6.classList.add("is-invalid");
+    console.log("Falta el nombre para guardar las preferencias");
+    return;
+  }
+
+  const tema = formPrefs.querySelector("[name='tema']:checked").value;
+  nombre6.classList.remove("is-invalid");
+  guardarCookie("nombre", nombre);
+  guardarCookie("tema", tema);
+  mostrarPreferencias();
+  console.log("Preferencias guardadas");
+});
+
+nombre6.addEventListener("input", (e) => {
+  e.target.classList.remove("is-invalid");
+});
+
+document.querySelector("#borrarPrefs").addEventListener("click", () => {
+  borrarCookie("nombre");
+  borrarCookie("tema");
+  formPrefs.reset();
+  nombre6.classList.remove("is-invalid");
+  mostrarPreferencias();
+  console.log("Preferencias borradas");
+});
+
+mostrarPreferencias();
